@@ -37,4 +37,4 @@ jobs:
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           PR_BRANCH: ${{ github.event.pull_request.head.ref }}
-        run: .github/scripts/optimize-images.sh
+        run: bash .github/scripts/optimize-images.sh
