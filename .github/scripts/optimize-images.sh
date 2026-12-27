@@ -12,7 +12,7 @@ trap 'rm -rf "$tmpdir"' EXIT
 
 optimize_png() {
     local src="$1" dst="$2"
-    oxipng -o 3 --strip safe "$src" --out "$dst" >/dev/null
+    optipng -quiet -o 2 -out "$dst" "$src" 2>/dev/null
 }
 
 optimize_jpeg() {
