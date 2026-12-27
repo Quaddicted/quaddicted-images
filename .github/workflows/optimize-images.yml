@@ -1,0 +1,40 @@
+name: Lossless image optimization
+
+on:
+  pull_request:
+    paths:
+      - "by-sha256/**"
+
+permissions: {}
+
+concurrency:
+  group: lossless-image-optimization-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  optimize:
+    # Pushing back only works for branches in this repository, not forks.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    name: Optimize images
+    runs-on: ubuntu-latest
+    permissions:
+      # Needed to push the optimized images back to the pull request branch.
+      contents: write # zizmor: allow (git push to the PR branch)
+    steps:
+      - name: Check out pull request head
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+          # Needed to push the optimized images back to the pull request branch.
+          persist-credentials: true
+
+      - name: Install optimizers
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends oxipng jpegoptim webp
+
+      - name: Optimize images
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_BRANCH: ${{ github.event.pull_request.head.ref }}
+        run: .github/scripts/optimize-images.sh
