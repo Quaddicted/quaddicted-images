@@ -14,7 +14,8 @@ concurrency:
 jobs:
   optimize:
     # Pushing back only works for branches in this repository, not forks.
-    if: github.event.pull_request.head.repo.full_name == github.repository
+    # Skip runs caused by our own bot commits so the loop terminates.
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'github-actions[bot]'
     name: Optimize images
     runs-on: ubuntu-latest
     permissions:
