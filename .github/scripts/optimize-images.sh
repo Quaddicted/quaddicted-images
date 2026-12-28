@@ -12,7 +12,7 @@ trap 'rm -rf "$tmpdir"' EXIT
 
 optimize_png() {
     local src="$1" dst="$2"
-    optipng -quiet -o 2 -out "$dst" "$src" 2>/dev/null
+    optipng -quiet -o 7 -out "$dst" "$src" 2>/dev/null
 }
 
 optimize_jpeg() {
@@ -22,7 +22,7 @@ optimize_jpeg() {
 
 optimize_webp() {
     local src="$1" dst="$2"
-    cwebp -quiet -lossless "$src" -o "$dst" >/dev/null 2>&1
+    cwebp -quiet -lossless -z 9 "$src" -o "$dst" >/dev/null 2>&1
 }
 
 is_smaller() {
